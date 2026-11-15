@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+  index.html — the STRUCTURE of the site (what's on the page).
+  style.css  — the LOOK (colors, spacing, layout).
+  script.js  — the BEHAVIOR (mobile menu, typing effect, scroll animations).
+
+  Anything marked  TODO  is a placeholder you should replace with your own info.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This line makes the site scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivaan Master | Software Engineering Student</title>
+  <meta name="description" content="Portfolio of Vivaan Master, Software Engineering student at Western University, looking for software internships." />
+
+  <!-- Fonts from Google Fonts: Inter for text, JetBrains Mono for the "code" look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVIGATION BAR ============ -->
+  <header class="nav">
+    <a href="#top" class="logo">&lt;vivaan /&gt;</a>
+
+    <!-- The "hamburger" button only shows on small screens (see style.css) -->
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links">
+      <a href="#about"><span class="num">01.</span> About</a>
+      <a href="#projects"><span class="num">02.</span> Projects</a>
+      <a href="#resume"><span class="num">03.</span> Resume</a>
+      <a href="#contact"><span class="num">04.</span> Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO (the first thing people see) ============ -->
+    <section class="hero">
+      <p class="mono accent">Hi, my name is</p>
+      <h1>Vivaan Master.</h1>
+      <h2 class="muted">I build <span class="typed" data-words='["software.", "embedded systems.", "AI tools.", "data projects."]'></span><span class="cursor">|</span></h2>
+      <p class="hero-text">
+        Software Engineering student at <strong>Western University</strong>,
+        looking for <strong>Summer 2027 software internships</strong>. <!-- TODO: adjust the term you're applying for -->
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn">View my work</a>
+        <a href="resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download resume</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section reveal">
+      <h2 class="section-title"><span class="num">01.</span> About me</h2>
+      <div class="about-grid">
+        <div>
+          <!-- TODO: rewrite this in your own voice -->
+          <p>
+            I'm a first-year Software Engineering student at Western University in London, Ontario.
+            I like building things that touch the real world: from microcontrollers logging sensor data
+            in a field overnight, to Python tools that automate the boring parts of a job search.
+          </p>
+          <p>
+            Right now I'm leading projects at the Western Quantum Club and building
+            <strong>MacroMind</strong>, an AI-driven stock analysis platform.
+          </p>
+          <p>A few technologies I've been working with:</p>
+          <ul class="skills">
+            <li>Python</li><li>C++</li><li>Java</li>
+            <li>SQL</li><li>R</li><li>MATLAB</li>
+            <li>Arduino</li><li>Git / GitHub</li><li>Embedded systems</li>
+          </ul>
+        </div>
+        <!-- A simple "code card" instead of a photo. Swap for <img src="me.jpg"> if you want a photo. -->
+        <div class="code-card" aria-hidden="true">
+<pre><span class="k">const</span> vivaan = {
+  school: <span class="s">"Western University"</span>,
+  program: <span class="s">"Software Engineering"</span>,
+  graduating: <span class="n">2029</span>,
+  location: <span class="s">"Ontario, Canada"</span>,
+  lookingFor: <span class="s">"internships"</span>,
+};</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <!-- Each project is one <article class="card">. Copy one to add more. -->
+    <section id="projects" class="section reveal">
+      <h2 class="section-title"><span class="num">02.</span> Projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="folder">&#128193;</span>
+            <!-- TODO: add a real link, or delete the <a> if there isn't one yet -->
+            <a href="#" class="card-link" aria-label="MacroMind link">&#8599;</a>
+          </div>
+          <h3>MacroMind</h3>
+          <p>AI-driven stock analysis platform that automates financial data analysis and generates structured investment insights from market data.</p>
+          <ul class="tags"><li>Python</li><li>AI</li><li>Data analysis</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="folder">&#128193;</span>
+            <a href="#" class="card-link" aria-label="JobBot link">&#8599;</a> <!-- TODO: GitHub link -->
+          </div>
+          <h3>JobBot</h3>
+          <p>Automated job applier built in Python. It finds internship postings, matches them to my resume and handles the tedious parts of applying, saving hours of repetitive work.</p>
+          <ul class="tags"><li>Python</li><li>Automation</li><li>Web scraping</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="folder">&#128193;</span>
+          </div>
+          <h3>Light Pollution Monitor</h3>
+          <p>Embedded device with multiple optical sensors that measures nighttime light intensity and spectrum, logging to microSD for ~48-hour field deployments.</p>
+          <ul class="tags"><li>C++</li><li>Arduino</li><li>Sensors</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="folder">&#128193;</span>
+          </div>
+          <h3>Western Quantum Club</h3>
+          <p>As Director of Projects, I coordinate quantum computing projects, including work exploring quantum algorithms for finance and optimization.</p>
+          <ul class="tags"><li>Quantum</li><li>Leadership</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ RESUME / EXPERIENCE ============ -->
+    <section id="resume" class="section reveal">
+      <h2 class="section-title"><span class="num">03.</span> Experience</h2>
+
+      <ol class="timeline">
+        <li>
+          <span class="date mono">Jun 2026 – Sep 2026</span>
+          <h3>Web Design Lead <span class="accent">@ Modh Gandhi Samaj of Ontario</span></h3>
+          <p>Designed and maintained the organization's web content and helped grow event participation past 300 attendees.</p>
+        </li>
+        <li>
+          <span class="date mono">Sep 2025 – Present</span>
+          <h3>Director of Projects <span class="accent">@ Western Quantum Club</span></h3>
+          <p>Set goals and milestones for quantum computing projects and work with students and industry partners.</p>
+        </li>
+        <li>
+          <span class="date mono">Sep 2023 – Aug 2025</span>
+          <h3>Intern <span class="accent">@ Grow with Google</span></h3>
+          <p>Data analytics projects with Excel, SQL and R: cleaning, analyzing and visualizing datasets of 1,000+ entries.</p>
+        </li>
+        <li>
+          <span class="date mono">Sep 2025 – Apr 2029</span>
+          <h3>B.E. Software Engineering <span class="accent">@ Western University</span></h3>
+          <p>London, Ontario.</p>
+        </li>
+      </ol>
+
+      <a href="resume.pdf" class="btn" target="_blank" rel="noopener">View full resume (PDF)</a>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact reveal">
+      <h2 class="section-title center"><span class="num">04.</span> Get in touch</h2>
+      <p>
+        I'm looking for software internships. If you have a role, a question or just want
+        to say hi, my inbox is open.
+      </p>
+      <a href="mailto:vivaan.master07@gmail.com" class="btn">Say hello</a>
+      <div class="socials">
+        <a href="https://github.com/VivaanMaster" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/vivaan-master-83622a257/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:vivaan.master07@gmail.com">Email</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer mono">
+    Built from scratch with HTML, CSS &amp; JavaScript · <span id="year"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
